@@ -1,0 +1,72 @@
+@charset "utf-8";
+
+@use "../imports/colors" as c;
+
+#login {
+	// background: rgb(13, 94, 94);
+	// background: radial-gradient(circle, rgb(13, 94, 94) 0%, rgb(4, 49, 49) 100%);
+
+	.login-wrap {
+		width: 100%;
+		height: 100vh;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 1rem 0;
+
+		.login-container {
+			width: 24rem;
+			background: rgba(c.$white, 0.05);
+			border-radius: 1rem;
+
+			.login-header {
+				padding: 2rem 0;
+
+				.login-title {
+					display: block;
+					background: url("/assets/img/img_logo_white.svg") no-repeat
+						center center;
+					background-size: contain;
+					width: 100%;
+					height: 2.5rem;
+					margin: 0;
+					font-size: 1px;
+					text-indent: -9999px;
+					overflow: hidden;
+				}
+
+				.login-subtitle {
+					padding: 1rem 0 0;
+					color: rgba(c.$white, 0.8);
+					font-size: 1rem;
+					text-align: center;
+				}
+			}
+
+			.login-block {
+				background: rgba(c.$white, 0.9);
+				border-radius: 1rem;
+				padding: 2rem;
+			}
+
+			.login-footer {
+				padding: 1rem;
+				font-size: 0.8rem;
+				color: rgba(c.$white, 0.5);
+				text-align: center;
+
+				.env-info {
+					display: inline-block;
+					background: rgba(c.$black, 0.5);
+					border-radius: 0.25rem;
+					padding: 0.5rem 1rem;
+					font-size: 0.7rem;
+					color: c.$white;
+					font-family: Verdana, Geneva, Tahoma, sans-serif;
+					text-transform: uppercase;
+					margin: 1rem 0 0;
+				}
+			}
+		}
+	}
+}

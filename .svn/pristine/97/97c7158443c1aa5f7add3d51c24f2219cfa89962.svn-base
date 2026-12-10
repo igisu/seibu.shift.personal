@@ -1,0 +1,294 @@
+@charset "utf-8";
+
+@use "sass:color";
+@use "../imports/colors" as c;
+
+#home {
+	//トップ
+	#home-index {
+		//メインメニュー
+		.main-menu {
+			display: flex;
+			justify-content: space-between;
+			gap: 1rem;
+
+			.btn-menu-link {
+				display: block;
+				background: c.$gray-800;
+				border-radius: 0.5rem;
+				padding: 1rem 0;
+				font-size: 1rem;
+				color: c.$white;
+				text-decoration: none;
+				text-align: center;
+				transition: background-color 0.3s ease-in-out;
+
+				&.btn-holiday {
+					width: 60%;
+					background: c.$yellow;
+					color: c.$black;
+
+					&:hover,
+					&:active,
+					&:focus {
+						background: color.adjust(c.$yellow, $blackness: 10%);
+					}
+				}
+
+				&.btn-mysetting {
+					flex: 1;
+
+					&:hover,
+					&:active,
+					&:focus {
+						background: lighten(c.$gray-800, 10%);
+					}
+				}
+			}
+		}
+
+		//月リンク
+		.month-links {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+
+			.target-month {
+				font-size: 1.4rem;
+				text-align: center;
+			}
+
+			.btn-move-link {
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				background: c.$gray-800;
+				border-radius: 50%;
+				width: 2.6rem;
+				height: 2.6rem;
+				font-size: 1.2rem;
+				color: c.$white;
+				transition: background-color 0.4s;
+
+				&:hover {
+					background: c.$black;
+				}
+
+				&.disabled {
+					background: c.$gray-400;
+					color: c.$gray-500;
+				}
+			}
+		}
+
+		//シフトカレンダー
+		.shift-calendar {
+			border: 1px solid c.$line;
+			border-radius: 0.5rem;
+			margin: 0 0 1rem;
+
+			.table-calendar {
+				width: 100%;
+
+				thead {
+					tr {
+						th {
+							padding: 0.75rem 0;
+							font-size: 0.9rem;
+							font-weight: normal;
+							text-align: center;
+							line-height: 1;
+							background: c.$gray-300;
+							border-left: 1px solid c.$line;
+							border-bottom: 1px solid c.$line;
+							user-select: none;
+
+							&.week-0 {
+								background-color: rgba(c.$red, 0.1);
+								color: c.$red;
+							}
+
+							&.week-6 {
+								background-color: rgba(c.$blue, 0.1);
+								color: c.$blue;
+							}
+
+							&:first-of-type {
+								border-left: none;
+								border-top-left-radius: 0.5rem;
+							}
+							&:last-of-type {
+								border-top-right-radius: 0.5rem;
+							}
+						}
+					}
+				}
+
+				tbody {
+					tr {
+						td {
+							background: c.$gray-100;
+							padding: 0;
+							text-align: center;
+							border-left: 1px solid c.$line;
+							border-bottom: 1px solid c.$line;
+
+							.date {
+								position: relative;
+
+								.day {
+									position: absolute;
+									top: 0;
+									left: 0;
+									display: flex;
+									justify-content: center;
+									align-items: center;
+									width: 1.6rem;
+									height: 1.4rem;
+									border-bottom-right-radius: 0.5rem;
+									font-size: 0.8rem;
+									line-height: 1;
+									user-select: none;
+								}
+							}
+
+							.shift-status {
+								display: flex;
+								justify-content: center;
+								align-items: center;
+								min-height: 4rem;
+							}
+
+							&.on-shift {
+								.shift-status {
+									color: c.$cyan;
+								}
+							}
+
+							&.on-holiday {
+								.shift-status {
+									color: c.$red;
+									user-select: none;
+									font-weight: bold;
+								}
+							}
+
+							&.today {
+								background-color: #fff3b0;
+							}
+
+							&.non-target {
+								background: c.$gray-200;
+
+								.date {
+									.day {
+										color: rgba(c.$text-light, 0.5);
+										&.today {
+											color: c.$white;
+										}
+									}
+								}
+
+								&.on-shift {
+									.shift-status {
+										color: rgba(c.$cyan, 0.5);
+									}
+								}
+
+								&.already {
+									.holiday-text {
+										color: c.$red;
+										user-select: none;
+										font-weight: bold;
+									}
+								}
+								&.today {
+									background-color: #e3e8cc;
+								}
+							}
+
+							&:first-of-type {
+								border-left: none;
+							}
+						}
+
+						&:last-of-type {
+							td {
+								border-bottom: none;
+
+								&:first-of-type {
+									border-bottom-left-radius: 0.5rem;
+								}
+								&:last-of-type {
+									border-bottom-right-radius: 0.5rem;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		//シフト詳細
+		.shift-detail-title {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+
+			.shift-count {
+				font-size: 1rem;
+				font-weight: normal;
+			}
+		}
+
+		.shift-detail {
+			border: 1px solid c.$line;
+			border-radius: 0.5rem;
+			background: c.$gray-100;
+
+			.shift-detail-item {
+				display: flex;
+				margin: 0;
+
+				//過去
+				&.passed {
+					background: c.$gray-200;
+					color: c.$gray-600;
+				}
+
+				//今日
+				&.today {
+					background: rgba(c.$blue, 0.1);
+					color: c.$blue;
+				}
+
+				.shift-date {
+					width: 11rem;
+					padding: 0.5rem 0 0.5rem 1rem;
+					font-size: 0.9rem;
+					font-weight: normal;
+					border-top: 1px solid c.$line;
+				}
+
+				.shift-description {
+					flex: 1;
+					padding: 0.5rem 0;
+					margin: 0;
+					font-size: 0.9rem;
+					border-top: 1px solid c.$line;
+				}
+
+				&:first-of-type {
+					border-top-left-radius: 0.5rem;
+					border-top-right-radius: 0.5rem;
+					.shift-date {
+						border-top: none;
+					}
+					.shift-description {
+						border-top: none;
+					}
+				}
+			}
+		}
+	}
+}

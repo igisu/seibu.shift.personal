@@ -1,0 +1,11 @@
+{
+	"recommendations": [
+		"glenn2223.live-sass",
+		"esbenp.prettier-vscode",
+		"bmewburn.vscode-intelephense-client",
+		"neilbrayfield.php-docblocker",
+		"mikestead.dotenv",
+		"imgildev.vscode-codeigniter4-snippets",
+		"gruntfuggly.todo-tree"
+	]
+}

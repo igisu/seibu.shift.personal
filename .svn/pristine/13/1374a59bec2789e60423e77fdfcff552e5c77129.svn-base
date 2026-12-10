@@ -1,0 +1,84 @@
+@charset "utf-8";
+
+@use "sass:color";
+@use "../imports/colors" as c;
+
+.custom-modal {
+	position: fixed;
+	z-index: 9999;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	display: none;
+	justify-content: center;
+	align-items: start;
+	padding: 5rem 2rem;
+	background: rgba(c.$bg, 0.99);
+	overflow-x: hidden;
+	overflow-y: auto;
+
+	&.open {
+		display: flex;
+	}
+
+	.custom-modal-block {
+		border-radius: 0.5rem;
+		background: c.$white;
+		width: 30rem;
+		overflow: hidden;
+
+		.custom-modal-header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 1.2rem 1.6rem;
+			border-bottom: 1px solid c.$line;
+			background: c.$white;
+
+			h3 {
+				font-size: 1.2rem;
+				font-weight: bold;
+				line-height: 1;
+				margin: 0;
+			}
+		}
+		.custom-modal-body {
+			padding: 1.2rem 1.6rem;
+		}
+		.custom-modal-footer {
+			display: flex;
+			gap: 1rem;
+			padding: 1.2rem 1.6rem;
+			border-top: 1px solid c.$line;
+		}
+	}
+
+	//成功時
+	&.success {
+		.custom-modal-block {
+			.custom-modal-header {
+				background-color: c.$green;
+				border-color: color.adjust(c.$green, $blackness: 20%);
+
+				h3 {
+					color: c.$white;
+				}
+			}
+		}
+	}
+
+	//エラー用
+	&.error {
+		.custom-modal-block {
+			.custom-modal-header {
+				background-color: c.$red;
+				border-color: color.adjust(c.$red, $blackness: 20%);
+
+				h3 {
+					color: c.$white;
+				}
+			}
+		}
+	}
+}

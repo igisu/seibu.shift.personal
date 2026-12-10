@@ -1,0 +1,123 @@
+{
+	//おすすめ拡張を表示
+	"extensions.ignoreRecommendations": false,
+
+	//ワークスペースのデザインを固有化
+	"workbench.colorCustomizations": {
+		"titleBar.activeBackground": "#008383",
+		"titleBar.activeForeground": "#ffffffff",
+		"activityBar.background": "#008383aa",
+		"activityBar.foreground": "#ffffffcc",
+		"activityBarBadge.background": "#e69d00"
+	},
+
+	//基本フォーマッターをprettierに
+	"editor.defaultFormatter": "esbenp.prettier-vscode",
+	"[scss]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	//PHPは別
+	"[php]": {
+		"editor.defaultFormatter": "bmewburn.vscode-intelephense-client"
+	},
+
+	//インデントはタブを利用
+	"prettier.useTabs": true,
+
+	//タブサイズ
+	"prettier.tabWidth": 3,
+	"editor.tabSize": 3,
+
+	//保存時にフォーマットする
+	"editor.formatOnSave": true,
+
+	//sass出力フォーマット
+	"liveSassCompile.settings.formats": [
+		{
+			"format": "expanded",
+			"extensionName": ".css",
+			"savePath": "~/../css"
+		},
+		{
+			"format": "compressed",
+			"extensionName": ".min.css",
+			"savePath": "~/../css"
+		}
+	],
+
+	//オートプリフィクサー
+	"liveSassCompile.settings.autoprefix": ["> 1%", "last 2 versions"],
+
+	//コンパイル対象外のフォルダ
+	"liveSassCompile.settings.excludeList": [
+		"/.vscode/**",
+		"/public/assets/vendor/**",
+		"/vendor/**",
+		"/test/**",
+		"/writable/**",
+		"/app/**"
+	],
+
+	// カスタムタグの設定
+	"todo-tree.general.tags": [
+		"HACK",
+		"FIXME",
+		"TODO",
+		"XXX",
+		"REVIEW",
+		"OPTIMIZE",
+		"CHANGED",
+		"NOTE",
+		"WARNING"
+	],
+	// タグのデフォルトの色の設定
+	"todo-tree.highlights.defaultHighlight": {
+		"foreground": "#000000",
+		"background": "#2C7CFF",
+		"iconColor": "#24ff41",
+		"opacity": 45
+	},
+	// タグごとの色の設定
+	"todo-tree.highlights.customHighlight": {
+		"HACK": {
+			"icon": "zap",
+			"background": "#e5d411",
+			"iconColor": "#e5d411"
+		},
+		"FIXME": {
+			"icon": "flame",
+			"background": "#f11e1e",
+			"iconColor": "#f11e1e"
+		},
+		"TODO": {
+			"icon": "check-circle"
+		},
+		"XXX": {
+			"icon": "x-circle",
+			"background": "#f8831d",
+			"iconColor": "#f8831d"
+		},
+		"REVIEW": {
+			"icon": "pin",
+			"iconColor": "#8441f1"
+		},
+		"OPTIMIZE": {
+			"icon": "rocket",
+			"background": "#f8831d",
+			"iconColor": "#f8831d"
+		},
+		"CHANGED": {
+			"icon": "issue-reopened",
+			"iconColor": "#003cff"
+		},
+		"NOTE": {
+			"icon": "thumbsup",
+			"iconColor": "#be6e2d"
+		},
+		"WARNING": {
+			"icon": "alert",
+			"background": "#f11e1e",
+			"iconColor": "#f11e1e"
+		}
+	}
+}

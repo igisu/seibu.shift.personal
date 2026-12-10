@@ -1,0 +1,10 @@
+@charset "utf-8";
+
+//基本構造
+@use "structure";
+
+//各パーツ（テーブルなど）
+@use "parts";
+
+//ページごと
+@use "pages";

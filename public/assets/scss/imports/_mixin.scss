@@ -1,0 +1,15 @@
+@charset "utf-8";
+
+$mq-breakpoints: (
+	"sm": 576px,
+	"md": 768px,
+	"lg": 992px,
+	"xl": 1200px,
+	"xxl": 1600px,
+);
+
+@mixin mq($breakpoint: md) {
+	@media screen and (min-width: #{map-get($mq-breakpoints, $breakpoint)}) {
+		@content;
+	}
+}

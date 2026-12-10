@@ -1,0 +1,142 @@
+@charset "utf-8";
+
+@use "../imports/colors" as c;
+@use "../imports/mixin" as m;
+
+.site-wrapper {
+	max-width: 600px;
+	margin: 0 auto;
+
+	#header {
+		padding: 2rem;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+
+		@include m.mq(md) {
+			padding-left: 0;
+			padding-right: 0;
+		}
+
+		.header-title {
+			flex: 1;
+
+			.site-name {
+				display: block;
+				background: url("/assets/img/img_logo_white.svg") no-repeat center
+					center;
+				background-size: contain;
+				width: 10rem;
+				height: 3rem;
+				margin: 0 auto;
+				font-size: 1px;
+				text-indent: -9999px;
+				overflow: hidden;
+			}
+		}
+
+		.header-side {
+			width: 4rem;
+
+			.btn-back {
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				width: 3rem;
+				height: 3rem;
+				border-radius: 50%;
+				background: rgba(c.$white, 0.7);
+				font-size: 1.6rem;
+				color: c.$black;
+				transition: background-color 0.4s;
+
+				&:hover,
+				&:active,
+				&:focus {
+					background: c.$white;
+				}
+			}
+		}
+	}
+
+	.content-wrapper {
+		background: rgba(c.$white, 0.05);
+		border-radius: 1rem;
+
+		#page-title-block {
+			padding: 1.5rem 2rem;
+
+			.page-title {
+				font-size: 1.6rem;
+				color: c.$white;
+				margin: 0;
+			}
+			.page-sub-title {
+				padding: 0.4rem 0 0;
+				font-size: 1.2rem;
+				color: rgba(c.$white, 0.8);
+				margin: 0;
+			}
+		}
+
+		#content {
+			background: rgba(c.$white, 0.9);
+			border-radius: 1rem;
+			padding: 2rem;
+
+			//ブロックタイトル
+			.block-title {
+				border-left: 5px solid c.$cyan;
+				font-size: 1.2rem;
+				font-weight: bold;
+				margin: 0 0 0.5rem;
+				padding: 0 0 0 0.5rem;
+			}
+		}
+
+		#footer {
+			padding: 2rem 0;
+			text-align: center;
+
+			.footer-cr {
+				font-size: 0.8rem;
+				color: rgba(c.$white, 0.5);
+			}
+
+			.env-info {
+				display: inline-block;
+				background: rgba(c.$black, 0.5);
+				border-radius: 0.25rem;
+				padding: 0.5rem 1rem;
+				font-size: 0.7rem;
+				color: c.$white;
+				font-family: Verdana, Geneva, Tahoma, sans-serif;
+				text-transform: uppercase;
+				margin: 1rem 0 0;
+			}
+		}
+	}
+
+	#site-end-logout {
+		padding: 2rem 0 6rem;
+		text-align: center;
+
+		.btn-logout {
+			display: inline-block;
+			border-radius: 0.5rem;
+			border: 1px solid rgba(c.$white, 0.5);
+			padding: 0.5rem 1rem;
+			font-size: 1rem;
+			color: c.$white;
+			text-decoration: none;
+			text-align: center;
+			transition: 0.4s;
+
+			&:hover,
+			&:active,
+			&:focus {
+				background: rgba(c.$white, 0.1);
+			}
+		}
+	}
+}
