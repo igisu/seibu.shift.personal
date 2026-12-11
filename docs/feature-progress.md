@@ -13,5 +13,5 @@
 
 | FEAT | 実装・検証証跡 | PR・レビュー |
 |---|---|---|
-| FEAT-005 | HOME取得と通知表示。TEST-011、012、021のPersonal範囲 PASS。TEST-016 NOT_RUN | FEAT-006と同一PR。自己レビュー済み。CI・独立レビューは実装PRの最新コミットの記録を参照 |
-| FEAT-006 | 非同期確認、本人認可、監査項目更新と上方フェード。TEST-013〜015、017、019〜022のPersonal範囲 PASS。TEST-016 NOT_RUN | FEAT-005と同一PR。自己レビュー済み。CI・独立レビューは実装PRの最新コミットの記録を参照 |
+| FEAT-005 | HOME取得と通知表示。TEST-011、012、021のPersonal範囲 PASS。TEST-016 NOT_RUN | [Personal PR #3](https://github.com/igisu/seibu.shift.personal/pull/3)。自己レビュー済み。CI・独立レビューは同PRの最新headの記録を参照 |
+| FEAT-006 | 非同期確認、本人認可、監査項目更新と上方フェード。TEST-013〜015、017、019〜022のPersonal範囲 PASS。TEST-016 NOT_RUN | [Personal PR #3](https://github.com/igisu/seibu.shift.personal/pull/3)。独立レビューのPHPセッション失効時の復旧導線を反映。CI・再レビューは同PRの最新headの記録を参照 |

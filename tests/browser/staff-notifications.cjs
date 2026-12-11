@@ -44,6 +44,9 @@ async function main() {
         page.on('pageerror', (error) => runtimeErrors.push(error.message));
 
         const initial = snapshot();
+        assert.deepEqual(initial.split('\n').map((line) => line.split('\t').slice(0, 2)), [
+            [older, '101'], [latest, '101'], [other, '102'], ['9007199254740995', '101'],
+        ], 'Use the disposable notification fixture');
         await login(page, 'fake-a');
         assert.deepEqual(await buttons.evaluateAll((nodes) => nodes.map((b) => new URL(b.dataset.readUrl).pathname)),
             [pathFor(latest), pathFor(older)]);
@@ -125,6 +128,19 @@ async function main() {
         await retained();
         assert.ok(await row.getByRole('link', { name: 'ログイン画面へ' }).isVisible());
         assert.equal(snapshot(), initial);
+        await login(page, 'fake-a');
+        assert.equal(await buttons.count(), 2);
+        await context.clearCookies();
+        const [expired] = await Promise.all([
+            page.waitForResponse((response) => response.url().endsWith(pathFor(latest))),
+            one.click(),
+        ]);
+        assert.equal(expired.status(), 403);
+        await retained();
+        assert.ok(await row.getByRole('link', { name: 'ログイン画面へ' }).isVisible());
+        assert.equal(snapshot(), initial);
+        await row.getByRole('link', { name: 'ログイン画面へ' }).click();
+        assert.equal(new URL(page.url()).pathname, '/login');
         await login(page, 'fake-a');
         assert.equal(await buttons.count(), 2);
         console.log('PASS TEST-015/020 (DB failure, transport, timeout, non-JSON, expired login and recovery)');

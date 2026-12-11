@@ -12,4 +12,4 @@
 
 以後、共通仕様変更とPersonal固有の実装履歴を区別して記録する。FIXIE固有履歴は相手repoで管理する。
 
-| CHG-008 | 2026-12-11 | Personal HOMEの未確認通知と非同期確認 | FEAT-005・006 / REQ・AC-005・006 | 本人だけに未確認通知を表示し、確認成功時に監査情報を保存して上方フェード。失敗時の再操作とBIGINT精度を確保 | Personal単独検証済み。正式DDL・両システム結合待ち | Personal実装PR |
+| CHG-008 | 2026-12-11 | Personal HOMEの未確認通知と非同期確認 | FEAT-005・006 / REQ・AC-005・006 | 本人だけに未確認通知を表示し、確認成功時に監査情報を保存して上方フェード。失敗時の再操作とBIGINT精度を確保 | Personal単独検証済み。正式DDL・両システム結合待ち | [Personal PR #3](https://github.com/igisu/seibu.shift.personal/pull/3) |

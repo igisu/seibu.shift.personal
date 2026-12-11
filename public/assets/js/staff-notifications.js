@@ -14,6 +14,7 @@ notifications.addEventListener('click', async (event) => {
     button.disabled = true;
     error.textContent = '';
     login.hidden = true;
+    let needsLogin = false;
 
     const abort = new AbortController();
     const timeout = setTimeout(() => abort.abort(), 10000);
@@ -30,14 +31,14 @@ notifications.addEventListener('click', async (event) => {
             signal: abort.signal,
         });
 
-        if (response.redirected && new URL(response.url).pathname === new URL(login.href).pathname) {
-            login.hidden = false;
-        }
+        needsLogin = response.redirected && new URL(response.url).pathname === new URL(login.href).pathname;
+        // A lost PHP session can cause CSRF to return 403 before authentication runs.
+        login.hidden = !needsLogin && response.status !== 403;
         if (response.redirected || !response.ok || (await response.json())?.header?.result !== true) {
             throw new Error('Notification confirmation failed');
         }
     } catch {
-        error.textContent = login.hidden ? '確認できませんでした。再度お試しください。' : '再度ログインしてください。';
+        error.textContent = needsLogin ? '再度ログインしてください。' : '確認できませんでした。再度お試しください。';
         button.disabled = false;
         return;
     } finally {

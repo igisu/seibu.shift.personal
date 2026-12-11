@@ -32,4 +32,6 @@
 - 2026-12-11、PHP 8.4.27 / CI4 4.6.0 / PHPUnit 10.5.44。 `php vendor/bin/phpunit --no-coverage` は9件32アサーションPASS。初回はテストの継承プロパティ衝突とヘルパー未読込を修正。 `find app tests -name '*.php' -print0 | xargs -0 -n1 php -l`、`node --check`（両JS）、`git diff --check` はPASS。
 - 2026-12-11、MariaDB 11.8.9・Chromium 156。 `node tests/browser/staff-notifications.cjs` はTEST-011〜015、017、019〜022のPersonal範囲PASS。既存ログイン・ログアウト、カレンダー・シフト詳細、設定、希望休申請と取下げもPASS。TEST-014の未認証は認証行削除後の正当なCSRFトークンによる実リクエストでログイン誘導を確認。TEST-021のFIXIE側とTEST-016はNOT_RUN。
 - 環境。Dockerビルドは容量不足で中断し、今回取得した未使用イメージを除去して復旧。PHP/MariaDBを作業ディレクトリに展開して検証。 `spark serve` の子プロセスへPHP拡張と設定が引き継がれるようPHPラッパーと隔離用.envを使用。
-- 次工程。PRの最新headでCI・別Codexレビューを照合し、FIXIEの正式DDLと公開通知が用意されたら隔離DBでTEST-007およびTEST-016/021の両アプリ範囲を実行。手順はrunbook参照。実運用の共有接続・テナント境界・DB型は正式DDL反映前に人間確認。
+- 次工程。FIXIEの正式DDLと公開通知が用意されたら隔離DBでTEST-007およびTEST-016/021の両アプリ範囲を実行。手順はrunbook参照。実運用の共有接続・テナント境界・DB型は正式DDL反映前に人間確認。
+
+- [Personal PR #3](https://github.com/igisu/seibu.shift.personal/pull/3) を作成。初回head `ac92b6f026bc2d7abbab1781f0225889d86232ee` の [PHP CI](https://github.com/igisu/seibu.shift.personal/actions/runs/48707404586) はPHP 8.4.28で9件32アサーションPASS。別Codexが、PHPセッション失効時は認証より先にCSRFが403を返すため、従来の応答判定ではログインへのリンクが出ないことを再現。403を受けた場合のログイン導線を追加し、Cookie削除からの実ブラウザ検証を追加。更新後のCI・再レビューは同PRに記録。
