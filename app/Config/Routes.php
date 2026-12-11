@@ -27,6 +27,7 @@ $routes->get('/logout', 'Login::doLogout');
 */
 
 $routes->get('/', 'Home::index');
+$routes->post('/notifications/(:segment)/read', 'Notifications::markRead/$1');
 
 //月別
 $routes->get('/(:num)/(:num)', 'Home::index/$1/$2');

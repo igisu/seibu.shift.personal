@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="shortcut icon" type="image/png" href="/favicon.ico">
 
-    <?= csrf_meta() ?>
+    <?= csrf_meta('loggedin-csrf') ?>
 
     <!-- style -->
     <link rel="stylesheet" href="<?= site_url('assets/vendor/bs5.3/css/bootstrap.min.css'); ?>">

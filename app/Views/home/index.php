@@ -24,6 +24,8 @@ $canNext = true;
 			class="btn-menu-link btn-mysetting">あなたの設定</a>
 	</div>
 
+	<?= view('home/notifications', ['notifications' => $page['notifications'], 'unavailable' => $page['notificationsUnavailable']]) ?>
+
 	<div class="month-links pb-3">
 		<a class="btn-move-link prev
 			<?php if (new DateTime('first day of this month') > new DateTime($monthLinks->getPrevLink('Y-m-d'))) :

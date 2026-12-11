@@ -3,7 +3,9 @@
 namespace App\Controllers;
 
 use App\Entities\MonthLinks;
+use App\Models\Data\StaffNotificationModel;
 use App\Models\HomeModel;
+use CodeIgniter\Database\Exceptions\DatabaseException;
 use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
 use DateTime;
@@ -61,7 +63,18 @@ class Home extends BaseLoggedin
         //モデル読込
         $homeModel = new HomeModel($staff, $monthLinks);
 
+        try {
+            $notifications = (new StaffNotificationModel())->unreadFor($staff->staff_no);
+            $notificationsUnavailable = false;
+        } catch (DatabaseException $exception) {
+            log_message('error', 'Unable to load staff notifications: {message}', ['message' => $exception->getMessage()]);
+            $notifications = [];
+            $notificationsUnavailable = true;
+        }
+
         $page = [
+            'notifications' => $notifications,
+            'notificationsUnavailable' => $notificationsUnavailable,
             'monthLinks' => $monthLinks,
             'calender' => $homeModel->getShiftCalender(),
             'shiftList' => $homeModel->getShiftList(),
