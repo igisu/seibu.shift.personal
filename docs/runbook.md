@@ -1,13 +1,32 @@
-# 起動・検証手順（未検証）
-このrepoはPersonal（FEAT-005〜006）の実行環境・手順を管理する。FIXIE側の手順は結合テストの参照のみ。相手repoの実行環境を推測で転記しない。
-## 準備
-両repoのmain基点と承認済みdocs版を確認。PHP/Composer/CI4/DBの実バージョンと必要拡張、既存README、composer.json、phpunit設定、CSSコンパイル方法を調査。実DBの資格情報をGitに置かず、隔離DBを用意する。php spark serve等は既存環境で成立するか確認後採用。ポート・起動方法は未確定。
-## 手動確認
-1. FIXIEログイン→スタッフ一覧、初期ON・明示OFF・ページングを確認。全取得・件数でdisabled_flg=0のみ。
-2. 月別勤務時間一覧を30行程度で開き、スクロール・多月・幅変更で2段ヘッダ確認。
-3. 隔離DBで対象スタッフ付きシフトを公開し、公開revの有効対象人数と未読行数を照合（無効・マスタ不在は除外）。
-4. Personalで本人・別スタッフをログインし、お知らせ確認、再読込、再ログイン。別スタッフに影響なし。指定文言（月2桁・半角空白・タイプ名に「」・句点なし、初回/再公開共通）を確認し、確認ボタン押下のみ非同期POST、DB更新成功後に上方フェード・詰め表示・最後の欄非表示、失敗時は残る。別rev公開と二重送信・通知途中失敗のrollbackも確認。
-## 自動テスト
-既存composer/phpunitコマンドを確認し、lint、PHP単体/CI4結合、隔離DB、ブラウザ（Chromium等）で必要ケースを実行。CI定義がなければ承認済み範囲で追加を検討。外部連携はモックと実接続を区別。具体的コマンドは実環境調査後に追記。全テストNOT_RUN。
-## 展開
-本番DDLは人間承認、バックアップ、DB契約先行、両アプリの整合するPRをレビューして反映。ロールバックは通知履歴保護を前提に別計画。
+# Personalの起動・検証手順
+
+## 確認済み環境
+
+PHP 8.4.27、CI4 4.6.0、MariaDB 11.8.9、Chromium 156。PHP拡張はintl、mbstring、mysqli、sqlite3、PHPUnitのXML関連拡張。CSSは既存のビルド済みファイルを使用する。ログイン・ログイン済み画面が参照する `public/assets/vendor` はGit管理外。手元の通常の静的アセットを配置する。隔離検証ではBootstrap 5.3.3、Bootstrap Icons 1.11.3、Flatpickr 4.6.13、Axios 1.13.2を既存ビューが指定するパスに置いた。ログイン画面は `bs5.3/css/bootstrap.css`、ログイン済み画面は `bs5.3/css/bootstrap.min.css` を参照する。
+
+## PHPの自動テスト
+
+```sh
+composer install --no-interaction --prefer-dist
+find app tests -name '*.php' -print0 | xargs -0 -n1 php -l
+composer test -- --no-coverage
+```
+
+PHPUnitはCI4のテストグループのSQLiteインメモリDBを使用。PRの作成・更新時にPHP CIで上記を実行する。
+
+## MariaDBとChromiumのPersonal単独検証
+
+1. テスト専用MariaDBを起動し、空の `personal_fixture` DBを作る。 `mariadb --no-defaults --socket="$PERSONAL_TEST_DB_SOCKET" -uroot personal_fixture < tests/browser/fixture.sql` を隔離インスタンスだけに実行する。通知テーブルは契約v0.6のテスト専用フィクスチャ。試行ごとに新しい隔離DBを用意する。
+2. ローカルの `.env` で `app.baseURL = 'http://127.0.0.1:8766/'`、`CI_ENVIRONMENT = production`、`database.default.hostname`・`port`・`database`・`username`・`password` を隔離DBに設定する。アプリ用DBユーザーにはテストDB内のSELECT、INSERT、UPDATE、DELETEだけを許可する。 `php spark serve --host 127.0.0.1 --port 8766` で起動する。ユーザー領域のPHPラッパーを使う場合は `--php` で同じラッパーを指定する。
+3. ChromiumとNode.jsを用意する。別の作業ディレクトリに `npm install --prefix "$PERSONAL_TEST_TOOLS" playwright-core` でインストールし、 `NODE_PATH="$PERSONAL_TEST_TOOLS/node_modules"` を設定する。 `PERSONAL_TEST_DB_SOCKET` は隔離DBのソケット、必要に応じ `CHROMIUM_BIN` と `MARIADB_BIN` を各バイナリパスに設定して `node tests/browser/staff-notifications.cjs` を実行する。スクリプトは障害再現のため隔離DBにトリガーを作り、架空スタッフの認証行を削除する。
+4. 通知取得と確認の通信を観測する。HOMEへの通常ナビゲーションで表示し、確認クリック時のPOSTだけを追加通信として観測する。既存の希望休は申請・取下げを実際に行い、カレンダー、シフト詳細、あなたの設定も確認する。
+
+## 人間による実機確認
+
+1. テスト用スタッフA（`fake-a` / `fake-pw`）でログインする。メニュー下・月切替上に未確認2件が日時の新しい順（同時刻はID降順）に表示され、月移動後も2件ある。別スタッフや既確認の通知は表示されない。
+2. 1件ずつ「確認」を押す。成功後に上方へ約300msでフェードし、残りが詰まる。全件確認すると欄が消え、ページ遷移は起きない。ログアウトして再ログインしても消えたまま。スタッフB（`fake-b` / `fake-pw`）の通知は残る。動きの軽減を有効にしている場合は即時に消える。
+3. 開発者ツールで確認POSTだけをブロックして「確認」を押す。失敗メッセージが表示され、行が残る。ブロックを解除して再操作できる。テスト用の障害操作は隔離環境のみで行う。
+
+## FIXIEとの両アプリ結合・展開
+
+TEST-007の正式DDL、TEST-016、TEST-021のFIXIE範囲は未実施。FIXIE側のFEAT-003のDDLを空の隔離共有DBへ先に適用し、FIXIEのFEAT-004とPersonalのFEAT-005・006を同じDBに接続する。FIXIEで架空シフトを2名へ公開し、通知の登録件数と監査列を確認する。Personalに両名でログインし、Aだけ確認してDBで対象1行の監査更新、Bの未確認維持、Aの再ログイン後の非表示を確認。準備が揃い次第、取り込み・展開はFEAT-003のスキーマ適用を先行し、FEAT-004とPersonalを揃えて行う。本番DDLと最終受入れは人間の承認が必要。
