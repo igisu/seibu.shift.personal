@@ -1,4 +1,5 @@
 # 起動・検証手順（未検証）
+このrepoはPersonal（FEAT-005〜006）の実行環境・手順を管理する。FIXIE側の手順は結合テストの参照のみ。相手repoの実行環境を推測で転記しない。
 ## 準備
 両repoのmain基点と承認済みdocs版を確認。PHP/Composer/CI4/DBの実バージョンと必要拡張、既存README、composer.json、phpunit設定、CSSコンパイル方法を調査。実DBの資格情報をGitに置かず、隔離DBを用意する。php spark serve等は既存環境で成立するか確認後採用。ポート・起動方法は未確定。
 ## 手動確認
