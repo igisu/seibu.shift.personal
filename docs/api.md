@@ -6,6 +6,6 @@
 | 月別勤務時間 | 既存WorkTime::index GET | 既存応答・条件・計算を維持。CSS/UIのみ。 |
 | シフト公開 | 既存Shift::doOpen | 既存入力・認可・リダイレクト・履歴を維持し、通知生成をサーバ内部に追加。 |
 | 未確認通知 | 既存Home::index GET（/ と月別） | 本人の未読通知だけをHOMEに渡す。表示は月に依存しない案。 |
-| 確認 | 新規POST /notifications/(:num)/read（仮） | idのみ。CSRF、ログイン、所有権を検証。成功は既存月HOMEへリダイレクト（安全な年月だけ）または既存UI慣例に沿う。 |
+| 確認 | 新規POST /notifications/(:num)/read（仮） | notification_idのみ（対象staff_noはログイン情報から取得）。CSRF、ログイン、所有権を検証。成功は既存月HOMEへリダイレクト（安全な年月だけ）または既存UI慣例に沿う。 |
 ## 確認の期待動作
 本人・未確認→read_at、last_modify、last_modify_userを更新（create_date/create_userは変更しない）。操作者はサーバー側のログイン情報から取得する。既確認→成功相当で日時維持案。存在なし/他人→同等の拒否応答、存在を漏らさない。未認証→既存ログイン誘導。DB失敗→成功表示せず通知を残す。GETでは更新不可。HTTPコード・実URIは既存フィルタと照合して確定。
