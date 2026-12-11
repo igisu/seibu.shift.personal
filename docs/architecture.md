@@ -1,0 +1,17 @@
+# システム構成 技術予備設計
+状態: ドラフト。既存CI4構成を維持する。
+## ARC-001 構成と責務
+| 入口/機能 | 現行コード候補 | 改修 |
+|---|---|---|
+| スタッフ一覧 | app/Controllers/Staff.php, app/Entities/Screen/StaffListCondition.php, app/Models/StaffListModel.php, app/Views/staff/index.php | 初期値false→true。GET指定・ページングの条件保持を検証。 |
+| 月別勤務時間 | app/Controllers/WorkTime.php, app/Views/worktime/index.php, public/assets/scss/pages/worktime/_monthly.scss | theadは2段・rowspanあり。stickyのスクロール親、top、背景、z-index、列幅、コンパイル済CSSを確認。計算は変更しない。 |
+| FIXIE公開 | app/Controllers/Shift.php::doOpen, app/Models/ShiftDetailModel.php::openShift, app/Models/Data/TShiftModel.php | 公開処理の既存トランザクションに通知登録を統合する案。既存履歴・権限を維持。 |
+| パーソナルHOME | app/Controllers/Home.php::index, app/Models/HomeModel.php, app/Views/home/index.php, app/Config/Routes.php | 本人未確認一覧、確認POST、既存ログイン境界。 |
+## ARC-002 処理フロー
+公開要求→既存認証・公開対象検証→対象3キーから通知対象抽出→公開フラグ更新＋通知登録→コミット→既存結果表示。失敗時rollback。パーソナルHOME→本人未読取得→確認POST→本人条件で更新→成功時再描画。通知を読み込むだけで更新しない。
+## ARC-003 責務分離
+Controllerは認証・入力・レスポンス。モデル/ユースケースは抽出・公開/確認の順序・エラー。データアクセスは既存Dataモデル方式を参照。同一DB契約を共有し、他のシステム境界やPythonは変更しない。テストではDBと時刻を隔離。
+## ARC-004 例外・セキュリティ
+未認証・他人ID・CSRF・不正値・DB障害・同時公開/確認を扱う。パーソナルの staff_no はログイン情報から取得し、クライアント指定のstaff_idを信用しない。通知のHTMLエスケープ。実DB情報や秘密をGitに記録しない。
+## ARC-005 依存・展開
+FEAT-001/002独立。FEAT-003→004/005→006→両アプリ結合。DB変更は先行適用、人間の許可を要す。PR相互参照と別Codexレビュー、CI、最終人間受入れ。Q-001〜007承認後に詳細設計。
