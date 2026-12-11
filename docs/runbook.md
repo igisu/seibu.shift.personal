@@ -1,70 +1,12 @@
-# 試作の起動・検証
-
-> **[新案件]** 実行環境、起動・テストコマンド、手動確認手順、必要な設定と未検証事項を新案件用に記入する。
-
-## [削除] 今回の実装範囲
-
-開始HEAD `1bfbd33` は仕様文書の基点。
-PHP/CI4が配送データ参照・集約・入力組立・所有権を担当、Python/Flaskがメモリ内ジョブ・OR-Toolsを担当する。
-現在のWeb入口は**架空データ専用**。SQL Serverや実住所の外部送信には接続していない。
-地図はローカル同梱Leafletで架空座標と模式線を表示する。背景タイル・実道路形状は未接続であり、AC-017等の業務的達成とは扱わない。
-
-## [要編集] 準備
-
-- Python 3.12以上、PHP 8.2以上（intl/mbstring/curl等CI4必要拡張）、Composer。
-- `python -m venv .venv` → 仮想環境を有効化 → `python -m pip install -r python/requirements.txt`。
-- `cd php` → `composer install --no-dev`。
-- `php/writable/cache, logs, session, debugbar` がWebサーバーから書込可能であること。SQL Serverは不要。
-- Flask/Apache双方に同じ`ROUTE_INTERNAL_TOKEN`を32文字以上のランダム値で設定。Gitに含めない。
-- Flask接続先はPHPの`ROUTE_INTERNAL_URL=http://127.0.0.1:5055`。リダイレクト禁止・ループバックIPのみ。
-- Pythonは`python python/run.py`。単一プロセス、自動リロード無効。通常は各条件10秒の探索。
-- PHPに`ROUTE_MOCK_UI_ENABLED=1`を設定。HTTP接続元が127.0.0.1/::1の場合のみ画面・操作を許可。
-- XAMPP/ApacheのDocumentRootを`php/public`へ設定し、mod_rewriteを有効化。プロジェクト全体を公開しない。
-- CI4の`app.baseURL`（例 `http://127.0.0.1:8080/`）と`app.indexPage=''`を実際のApache URLに設定。
-  Apacheが環境変数を受け継ぐよう設定するか、Git管理外の`php/.env`を使う。
-- 実環境ではCI_ENVIRONMENT=productionを使用する。モック画面も本番公開しない。
-
-## [要編集] 手動確認（全て人間判定は未実施）
-
-1. `/`を開く。架空出荷4件である旨と永続保存しない旨が表示される。
-2. 再編成型・最大2台・60分・作業5分・08:00で計算。4条件の進捗後、案タブ・車両別の明細・帰着が表示される。
-3. お届け先住所未登録、コース未設定の警告と、方式別の対象件数差を確認。
-4. 車両セレクトと一覧の「この車両を地図に表示」で模式図の対象が切り替わり、番号クリックで到着・作業終了が表示される。
-5. 既存コース型・時間上限1分で再計算。初期選択の実行可能案なし、参考案タブを選ぶと超過時間を表示。折りたたみを開いて確認。
-6. 最大10台で開始しキャンセル。停止中は新規開始不可、停止後の結果表示なし。
-7. 再計算時には旧結果を破棄。新しいブラウザセッションから他のジョブ操作は403。
-8. 画面を閉じる・再読み込み後は自動結果復元しない。再度計算する。
-
-実測結果・判定・確認者・日付：人間が記入する。
-
-## [要編集] 自動テスト
-
-```sh
-PYTHONPATH=python python -m unittest discover -s python/tests -v
-php php/tests/test_delivery.php
-php php/tests/test_assembler.php
-php php/tests/test_conditions.php
-```
-
-PHPがPATHにない場合は`PHP_BINARY`を実行可能ファイルの絶対パスに設定。未提供ならPHP→Flask結合テストはSKIPになる。
-
-ブラウザテストはNode.jsも必要：
-
-```sh
-npm ci
-npx playwright install chromium
-PYTHONPATH=python python tests/browser_harness.py
-```
-
-ハーネスは`work/`を証跡用に使用する。クラウド検証に限り、CI4をPHP組込サーバーで起動する（XAMPPの代替採用ではない）。
-テスト用探索時間は0.1秒。Flask、PHP、ブラウザの実通信はループバックのみ。実DB/外部API通信は行わない。
-WindowsではPYTHONPATHなど環境変数の設定をPowerShellの`$env:PYTHONPATH='python'`等に読み替える。
-
-## [削除] 内部APIの今回の技術契約
-
-`docs/api.md`のローカル試作契約に対応。BearerトークンはPHPとFlaskの間だけで使用する。
-
-## [削除] 残るゲート
-
-実DBのSELECT権限/一意性/スキーマ・索引、実ログインまたは信頼済み企業部署スコープ、外部サービスの利用条件・精度・呼出制限・住所送信許可、実道路地図、XAMPP結合、人間の業務受け入れ。
-公開Nominatim/OSRMを既定で呼ばず、30配送先規模の外部通信や料金発生を承認済みと扱わない。
+# 起動・検証手順（未検証）
+## 準備
+両repoのmain基点と承認済みdocs版を確認。PHP/Composer/CI4/DBの実バージョンと必要拡張、既存README、composer.json、phpunit設定、CSSコンパイル方法を調査。実DBの資格情報をGitに置かず、隔離DBを用意する。php spark serve等は既存環境で成立するか確認後採用。ポート・起動方法は未確定。
+## 手動確認
+1. FIXIEログイン→スタッフ一覧、初期ON・明示OFF・ページングを確認。全取得・件数でdisabled_flg=0のみ。
+2. 月別勤務時間一覧を30行程度で開き、スクロール・多月・幅変更で2段ヘッダ確認。
+3. 隔離DBで対象スタッフ付きシフトを公開し、公開revの有効対象人数と未読行数を照合（無効・マスタ不在は除外）。
+4. Personalで本人・別スタッフをログインし、お知らせ確認、再読込、再ログイン。別スタッフに影響なし。指定文言（月2桁・半角空白・タイプ名に「」・句点なし、初回/再公開共通）を確認し、確認ボタン押下のみ非同期POST、DB更新成功後に上方フェード・詰め表示・最後の欄非表示、失敗時は残る。別rev公開と二重送信・通知途中失敗のrollbackも確認。
+## 自動テスト
+既存composer/phpunitコマンドを確認し、lint、PHP単体/CI4結合、隔離DB、ブラウザ（Chromium等）で必要ケースを実行。CI定義がなければ承認済み範囲で追加を検討。外部連携はモックと実接続を区別。具体的コマンドは実環境調査後に追記。全テストNOT_RUN。
+## 展開
+本番DDLは人間承認、バックアップ、DB契約先行、両アプリの整合するPRをレビューして反映。ロールバックは通知履歴保護を前提に別計画。

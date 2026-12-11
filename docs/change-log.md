@@ -1,13 +1,10 @@
 # 変更履歴
 
-> **[新案件]** 旧案件の変更記録を元案件に保管し、新案件の変更が発生したときに記入する。
-
-| 変更ID | 日付 | 変更対象・理由 | 対応 | 変更と検証 | 承認 | 差分 |
+| 変更ID | 日付 | 対象・理由 | 対応 | 変更と検証 | 承認 | 差分 |
 |---|---|---|---|---|---|---|
-| CHG-R201 | [削除] 2026-11-26 | 計算条件のPythonドメインとPHP入力境界、両言語CI、検証台帳を再構築 | FEAT-001 / REQ・AC-007/008/015/020〜022/024/029/044/058 | 文書のみのmainに実装とテストを追加。Python 7件PASS、PHPはCIで確認 | 試作の承認範囲。利用者確認待ち | [差分](https://github.com/igisu/delivery-route-optimizer2/compare/main...codex/rebuild-planning) |
-| CHG-R211 | [削除] 2026-11-26 | OR-Tools両方式、比較、キャンセル | FEAT-010/011/012 | ソルバーを追加し全列挙オラクルで比較。Python 17件PASS | 利用者確認待ち | [差分](https://github.com/igisu/delivery-route-optimizer2/compare/codex/rebuild-planning...codex/rebuild-solver) |
-| CHG-R221 | [削除] 2026-11-27 | 単一実行枠とFlask内部API | FEAT-013/014、AC-030/031/053 | 進捗、取消、結果の破棄をテスト。Python 25件PASS | 利用者確認待ち | [差分](https://github.com/igisu/delivery-route-optimizer2/compare/codex/rebuild-solver...codex/rebuild-job-api) |
-| CHG-R231 | [削除] 2026-11-26 | SQL SELECT境界、集約、経路入力 | FEAT-020/022/023、REQ・AC-001/009〜013/026〜028/034/058/060 | PHPスタブ検証をCIに追加 | 利用者確認待ち | [差分](https://github.com/igisu/delivery-route-optimizer2/compare/codex/rebuild-planning...codex/rebuild-delivery) |
-| CHG-R241 | [削除] 2026-11-26 | CI4架空データ画面、内部クライアント、ブラウザCI、利用者手順 | FEAT-018/021/028/029、TEST-R241/242 | 両計算方式を画面から確認できる入口を追加 | 利用者確認待ち | [差分](https://github.com/igisu/delivery-route-optimizer2/compare/codex/rebuild-job-api...codex/rebuild-mock-ui) |
-| CHG-R251 | [削除] 2026-11-26 | OSRM Table互換境界とスタブ | FEAT-008 / REQ・AC-009/028/034 | 方向別行列の取得契約。Python 10件PASS | 利用者確認待ち | [差分](https://github.com/igisu/delivery-route-optimizer2/compare/codex/rebuild-planning...codex/rebuild-road-matrix) |
-| CHG-R261 | [削除] 2026-11-26 | 住所候補の粒度判定・一時障害再試行 | FEAT-006 / REQ・AC-013/028/033/035/036/060 | スタブ入力に対する採用・除外判定。Python 11件PASS | 利用者確認待ち | [差分](https://github.com/igisu/delivery-route-optimizer2/compare/codex/rebuild-planning...codex/rebuild-geocode) |
+| CHG-001 | 2026-12-11 | 改修仕様ドラフトと標準の更新 | REQ-001〜006 | 文書のみ、ソース・DB未変更、テスト未実行 | 承認待ち | 本文書PR |
+| CHG-002 | 2026-12-11 | ユーザー提示の通知テーブル新定義 | REQ/AC-003〜006 | 関連ID削除、message 200文字、登録・編集監査項目に変更。文書のみ、DDL/テスト未実施 | 要件全体の承認待ち | 本文書PR |
+| CHG-003 | 2026-12-11 | ユーザー指定の通知テーブル識別子変更 | REQ/AC-003〜006 | 主キーnotification_id、対象staff_noに統一（共通契約v0.3）。文書のみ、DDL/テスト未実施 | 要件全体の承認待ち | 本文書PR |
+| CHG-004 | 2026-12-11 | Q-001〜007全A・Q-004上方フェード追加 | REQ/AC-001〜006 | 確定回答反映、DB契約v0.4、TEST-017/018追加。文書のみ、実装・DDL・テスト未実施 | Q回答済み、全体承認・開始許可待ち | 本文書PR |
+| CHG-005 | 2026-12-11 | スタッフ一覧有効条件・公開文言・message VARCHAR(500)・非同期確認 | REQ/AC-001,003〜006 | 共通契約v0.5、IDハッシュ化は不要推奨・Q-008〜010確認待ち、TEST-019/020追加。文書のみ、実装・DDL・テスト未実施 | 追加指定4点反映、全体承認待ち | 本文書PR |
+| CHG-006 | 2026-12-11 | Q-008〜010全A・タイプ名の括弧追加・非同期範囲明確化 | REQ/AC-003〜006 | 共通契約v0.6、連番ID確定、有効所属のみ通知、初回/再公開共通文言、確認時のみ非同期。TEST-021追加。文書のみ | Q回答済み、全体承認・開始許可待ち | 本文書PR |
