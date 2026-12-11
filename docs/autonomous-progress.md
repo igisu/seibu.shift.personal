@@ -35,3 +35,5 @@
 - 次工程。FIXIEの正式DDLと公開通知が用意されたら隔離DBでTEST-007およびTEST-016/021の両アプリ範囲を実行。手順はrunbook参照。実運用の共有接続・テナント境界・DB型は正式DDL反映前に人間確認。
 
 - [Personal PR #3](https://github.com/igisu/seibu.shift.personal/pull/3) を作成。初回head `ac92b6f026bc2d7abbab1781f0225889d86232ee` の [PHP CI](https://github.com/igisu/seibu.shift.personal/actions/runs/48707404586) はPHP 8.4.28で9件32アサーションPASS。別Codexが、PHPセッション失効時は認証より先にCSRFが403を返すため、従来の応答判定ではログインへのリンクが出ないことを再現。403を受けた場合のログイン導線を追加し、Cookie削除からの実ブラウザ検証を追加。更新後のCI・再レビューは同PRに記録。
+
+2026-12-11 Personalのお知らせカードのレイアウトをユーザー提示の画像に合わせて更新した。文言・日時の値・確認処理は従来どおり。変更は home/notifications.php と既存の pages/_home.scss。SCSSを一時コンパイルし、隔離MariaDBを使ったChromiumで幅320・360・1024pxの配置、未確認の表示、確認とエラー時の挙動を確認。PHP 8.4.28 の PHPUnit は9テスト・32アサーション成功。配布用CSSは既存のビルド手順で反映する。

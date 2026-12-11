@@ -6,14 +6,15 @@
         <div role="group" aria-label="未確認のお知らせ">
             <?php foreach ($notifications as $notification) : ?>
                 <div class="overflow-hidden" data-notification>
-                    <div class="alert alert-info mb-2">
-                        <time><?= esc($notification['create_date']) ?></time>
-                        <p class="mb-2 text-break"><?= esc($notification['message']) ?></p>
-                        <button type="button" class="btn btn-sm btn-outline-primary"
+                    <div class="notification-card mb-2">
+                        <span class="notification-icon" aria-hidden="true">i</span>
+                        <p class="notification-message"><?= esc($notification['message']) ?></p>
+                        <time class="notification-time"><?= esc($notification['create_date']) ?></time>
+                        <button type="button" class="btn btn-sm notification-confirm"
                             data-read-url="<?= esc(site_url('notifications/' . $notification['notification_id'] . '/read'), 'attr') ?>">
                             確認
                         </button>
-                        <div role="status" class="text-danger">
+                        <div role="status" class="notification-status text-danger">
                             <span data-notification-error></span>
                             <a data-notification-login hidden href="<?= esc(site_url('login'), 'attr') ?>">ログイン画面へ</a>
                         </div>
