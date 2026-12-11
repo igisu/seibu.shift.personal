@@ -1,4 +1,4 @@
-# DB予備設計（共通契約 v0.1・未承認）
+# DB予備設計（共通契約 v0.2・未承認）
 ## 1. 既存参照
 コード上で確認したもの。DDL・型・制約・実接続は未確認。
 | テーブル | キー候補・項目 | 用途 |
@@ -14,16 +14,17 @@ t_staff_notifications（ユーザー提示の仮型を保持）
 | id | BIGINT | お知らせID（PK、自動採番案） |
 | staff_id | INT | 対象スタッフID（staff_noとの対応はQ-002） |
 | notification_type | INT | お知らせ種別（公開=1案、要確認） |
-| reference_id | BIGINT | 関連データID。複合キーとの対応未決定。 |
-| message | VARCHAR(500) | 表示メッセージ |
+| message | VARCHAR(200) | 表示メッセージ |
 | read_at | DATETIME NULL | 確認日時。初期NULL |
-| created_date | DATETIME | お知らせ登録日時 |
-| updated_at | DATETIME | 更新日時 |
+| create_date | DATETIME | 登録日時 |
+| create_user | VARCHAR(50) | 登録者 |
+| last_modify | DATETIME | 編集日時 |
+| last_modify_user | VARCHAR(50) | 編集者 |
 ## 3. 設計上の保留
-既存のt_shiftに単一キーを推測で追加しない。reference_idの候補は、公開イベントID（別テーブルが必要）、NULL許容＋明示的な複合キー列、既存に単一IDがあればそのID。任意の数値連結は衝突・上限・再公開に注意し採用しない。最終DDL・一意制約はQ-002/003承認後。staff_id, read_at, created_dateの索引候補、発行単位＋staff_id＋種別の重複防止制約を検討。
+新定義は関連データIDを持たない。t_shiftへの単一キー追加や通知テーブルへの関連キー追加は行わない。通知1件はidで識別する。staff_id, read_at, create_dateの索引を候補とする。通知行だけから公開リビジョンを確実に識別・重複判定することはできない。公開対象の状態判定と同一トランザクション内の排他で重複を防ぐ案をQ-003で確認する。messageを一意キーとして扱わない。最終DDL・型・NULL・索引は実DB確認後に承認する。
 ## 4. 読み書きの範囲
-FIXIEのみDDLの管理元（提案）。公開処理でINSERT。パーソナルはSELECT（本人かつread_at IS NULL）とUPDATE（id、ログイン本人のstaff_id、read_at IS NULLを条件）だけ。read_atとupdated_atを同一時刻で更新。既読再操作は日時を上書きしない案。HTMLに表示する値はエスケープ。
+FIXIEのみDDLの管理元（提案）。公開処理でINSERT。パーソナルはSELECT（本人かつread_at IS NULL）とUPDATE（id、ログイン本人のstaff_id、read_at IS NULLを条件）だけ。公開時はmessageを200文字以内とし、read_at=NULL、create_date/create_userを登録時刻・公開操作者に設定。last_modify/last_modify_userの初期値は登録時と同じとする案（既存監査規約を確認）。確認時はread_atとlast_modifyを同一時刻、last_modify_userを本人のログイン情報から設定する案。create_date/create_userは変更しない。操作者名の50文字制限も確認する。既読再操作は日時を上書きしない案。HTMLに表示する値はエスケープ。
 ## 5. トランザクション・移行
-共通DBかつトランザクション対応なら公開変更・対象抽出・INSERTを同一接続・トランザクションに含める。公開対象の競合を直列化して重複を防ぐ。別DBなら原子性を保証できないため別設計の承認が必要。DDLは一度だけ実行し両アプリより先に適用。隔離DBのみ実行可。本番スキーマ変更は別途人間承認。rollbackで通知履歴を無断削除しない。
+共通DBかつトランザクション対応なら公開変更・対象抽出・INSERTを同一接続・トランザクションに含める。公開対象の競合を直列化し、状態判定で重複を防ぐ案。明示的な再公開と二重送信の区別はQ-003で確定する。別DBなら原子性を保証できないため別設計の承認が必要。DDLは一度だけ実行し両アプリより先に適用。隔離DBのみ実行可。本番スキーマ変更は別途人間承認。rollbackで通知履歴を無断削除しない。
 ## 6. トレーサビリティ
 REQ/AC-003,004,005,006。Q-001,002,003,005,007未決定。実DBスキーマと型・制約・文字コード・タイムゾーンの照合後承認。

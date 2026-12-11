@@ -8,7 +8,7 @@
 | FIXIE公開 | app/Controllers/Shift.php::doOpen, app/Models/ShiftDetailModel.php::openShift, app/Models/Data/TShiftModel.php | 公開処理の既存トランザクションに通知登録を統合する案。既存履歴・権限を維持。 |
 | パーソナルHOME | app/Controllers/Home.php::index, app/Models/HomeModel.php, app/Views/home/index.php, app/Config/Routes.php | 本人未確認一覧、確認POST、既存ログイン境界。 |
 ## ARC-002 処理フロー
-公開要求→既存認証・公開対象検証→対象3キーから通知対象抽出→公開フラグ更新＋通知登録→コミット→既存結果表示。失敗時rollback。パーソナルHOME→本人未読取得→確認POST→本人条件で更新→成功時再描画。通知を読み込むだけで更新しない。
+公開要求→既存認証・公開対象検証→対象3キーから通知対象抽出→公開フラグ更新＋通知登録（登録・編集監査項目を設定）→コミット→既存結果表示。失敗時rollback。パーソナルHOME→本人未読取得→確認POST→本人条件でread_at・last_modify・last_modify_user更新（登録情報は維持）→成功時再描画。通知を読み込むだけで更新しない。
 ## ARC-003 責務分離
 Controllerは認証・入力・レスポンス。モデル/ユースケースは抽出・公開/確認の順序・エラー。データアクセスは既存Dataモデル方式を参照。同一DB契約を共有し、他のシステム境界やPythonは変更しない。テストではDBと時刻を隔離。
 ## ARC-004 例外・セキュリティ
